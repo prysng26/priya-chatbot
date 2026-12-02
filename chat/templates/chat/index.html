@@ -1,0 +1,59 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Priya Bot</title>
+  <link rel="stylesheet" href="{% static 'chat/style.css' %}">
+</head>
+<body>
+    <form id="csrf-form" style="display: none;">
+    {% csrf_token %}
+   </form>
+
+   <div class="app-container">
+
+    <aside class="sidebar">
+        <h2>Priya Bot</h2>
+
+        <button id="new-chat-btn">+ New Chat</button>
+
+        <h3>Chat History</h3>
+
+        <div id="chat-history"></div>
+    </aside>
+
+    <div class="chat-container">
+
+        <header class="chat-header">
+            <h1>Priya Bot</h1>
+            <p>Your personal AI assistant</p>
+        </header>
+
+        <div class="chat-box">
+
+            <div class="bot-message">
+                Hello! I am Priya Bot. How can I help you today?
+            </div>
+
+        </div>
+
+        <div class="chat-input">
+            <input
+                type="text"
+                placeholder="Type your message..."
+            >
+
+            <button>Send</button>
+        </div>
+
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+    <script src="{% static 'chat/script.js' %}"></script>
+    </div>
+</div>
+</body>
+</html>
